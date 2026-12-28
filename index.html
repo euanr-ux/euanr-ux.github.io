@@ -1,54 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Solar Emoji</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Weather & Sky</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .menu {
+      width: 100%;
+      max-width: 360px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: transform 0.1s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .weather {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .astro {
+      background: #818cf8;
+      color: #0f172a;
+      margin-bottom: 0;
+    }
+  </style>
 </head>
 <body>
-  <script>
-    function getSunTimes(date, lat, lon) {
-      const rad = Math.PI / 180;
-      const dayOfYear = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / 86400000);
-      const decl = 23.44 * Math.sin(rad * (360 / 365) * (dayOfYear - 81));
-      const latRad = lat * rad;
-      const declRad = decl * rad;
-      const cosH = (Math.cos(90.833 * rad) - Math.sin(latRad) * Math.sin(declRad)) / (Math.cos(latRad) * Math.cos(declRad));
-      const H = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad;
-
-      const B = rad * (360 / 365) * (dayOfYear - 81);
-      const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
-      const tzOffset = -date.getTimezoneOffset() / 60;
-      const solarNoon = 12 + tzOffset - (lon / 15) - (eot / 60);
-
-      const sunriseHours = solarNoon - (H / 15);
-      const sunsetHours = solarNoon + (H / 15);
-
-      const sunrise = new Date(date);
-      sunrise.setHours(Math.floor(sunriseHours), Math.round((sunriseHours % 1) * 60), 0, 0);
-
-      const sunset = new Date(date);
-      sunset.setHours(Math.floor(sunsetHours), Math.round((sunsetHours % 1) * 60), 0, 0);
-
-      return { sunrise, sunset };
-    }
-
-    const now = new Date();
-    const hour = now.getHours();
-    const { sunrise, sunset } = getSunTimes(now, 16.6159, 120.3209);
-    const minsFromSunrise = (now - sunrise) / 60000;
-    const minsFromSunset = (now - sunset) / 60000;
-
-    let emoji = "🌙";
-    if (hour === 0) emoji = "🕛";
-    else if (hour === 12) emoji = "🌞";
-    else if (minsFromSunrise >= -45 && minsFromSunrise <= 30) emoji = "🌅";
-    else if (minsFromSunrise > 30 && hour < 12) emoji = "☀️";
-    else if (hour > 12 && minsFromSunset < -45) emoji = "🌤️";
-    else if (minsFromSunset >= -45 && minsFromSunset <= 45) emoji = "🌇";
-    else if (minsFromSunset > 45) emoji = "🌙";
-    else emoji = "🌌";
-
-    document.body.textContent = emoji;
-  </script>
+  <div class="menu">
+    <h1>Weather & Sky</h1>
+    <p>What would you like to check?</p>
+    <a class="btn weather" href="shortcuts://run-shortcut?name=Local%20Weather">🌤️ Local Weather</a>
+    <a class="btn astro" href="shortcuts://run-shortcut?name=Astro%20Weather">🔭 Astro Weather</a>
+  </div>
 </body>
 </html>
